@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+BIN_ROOT="/opt/serialstudiopy"
+QT_ROOT="$BIN_ROOT/_internal/PyQt6/Qt6"
+export QT_PLUGIN_PATH="$QT_ROOT/plugins"
+export QML2_IMPORT_PATH="$QT_ROOT/qml"
+export QT_QPA_PLATFORM_PLUGIN_PATH="$QT_ROOT/plugins/platforms"
+export LD_LIBRARY_PATH="$QT_ROOT/lib:${LD_LIBRARY_PATH:-}"
+cd "$BIN_ROOT"
+exec ./SerialStudioPy "$@"

@@ -13,6 +13,9 @@ datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 tmp_ret = collect_all('numpy')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
+# Include application icon PNG in the bundle root
+datas += [('app_icon.png', '.')]
+
 
 a = Analysis(
     ['main.py'],
@@ -23,7 +26,7 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=['matplotlib', 'mpl_toolkits', 'OpenGL', 'PyOpenGL'],
     noarchive=False,
     optimize=0,
 )

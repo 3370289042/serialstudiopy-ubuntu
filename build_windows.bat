@@ -14,6 +14,7 @@ pyinstaller ^
   --name "%APP_NAME%" ^
   --windowed ^
   --clean ^
+  --add-data "app_icon.png;." ^
   --collect-all pyqtgraph ^
   --collect-all PyQt6 ^
   --collect-all serial ^
@@ -26,4 +27,3 @@ echo Build finished: dist\%APP_NAME%
 echo Run with: dist\%APP_NAME%\%APP_NAME%.exe
 
 endlocal
-

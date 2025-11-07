@@ -1,0 +1,8 @@
+Package: serialstudiopy
+Version: c3698f9-dirty
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Unknown <noreply@example.com>
+Description: PyQt6 串口上位机 (SerialStudioPy)
+  图形化串口工具，支持多通道解析、波形显示与组包发送。

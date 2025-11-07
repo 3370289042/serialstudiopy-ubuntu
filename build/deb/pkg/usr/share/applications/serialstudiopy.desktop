@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SerialStudioPy
+Exec=serialstudiopy
+Icon=serialstudiopy
+Categories=Utility;
+Terminal=false

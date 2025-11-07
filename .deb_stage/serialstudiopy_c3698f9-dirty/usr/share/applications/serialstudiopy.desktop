@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SerialStudioPy
+Name[zh_CN]=串口上位机
+GenericName=Serial Data Studio
+GenericName[zh_CN]=串口上位机
+Comment=PyQt6 串口上位机（波形/解析/发送）
+Exec=serialstudiopy
+Icon=serialstudiopy
+Terminal=false
+Categories=Utility;Development;Electronics;
+StartupNotify=true

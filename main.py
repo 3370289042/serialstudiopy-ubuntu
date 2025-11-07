@@ -6,6 +6,8 @@ from itertools import islice
 from typing import Optional, List
 
 from PyQt6 import QtCore, QtGui, QtWidgets
+import os
+from pathlib import Path
 import struct
 import numpy as np
 import pyqtgraph as pg
@@ -622,6 +624,11 @@ class MainWindow(QtWidgets.QMainWindow):
                 except Exception:
                     raise ValueError(f"int8 超出范围: {v}")
                 chunks.append(b)
+            elif t == 'uint8':
+                v = int(row['uint_spin'].value())
+                if not (0 <= v <= 255):
+                    raise ValueError(f"uint8 超出范围: {v}")
+                chunks.append(struct.pack('B', v))
             else:  # float32
                 v = float(row['float_spin'].value())
                 chunks.append(float_to_bytes(v, little_endian=little))
@@ -632,17 +639,25 @@ class MainWindow(QtWidgets.QMainWindow):
     def _init_presets(self):
         # 预设默认仅包含“无”，用户可在“编辑预设”自行配置
         self._int_presets = [("无", None)]
+        self._uint_presets = [("无", None)]
         self._float_presets = [("无", None)]
+        self._hex_presets = [("无", None)]
 
     def _load_presets_from_settings(self):
         try:
             s = QtCore.QSettings("SerialStudioPy", "SerialStudio")
             ints = s.value("presets/int8", None)
+            uints = s.value("presets/uint8", None)
             flts = s.value("presets/float32", None)
+            hexs = s.value("presets/hex", None)
             if isinstance(ints, list) and all(isinstance(it, list) and len(it) == 2 for it in ints):
                 self._int_presets = [(str(name), (None if val == "__NONE__" else int(val))) for name, val in ints]
+            if isinstance(uints, list) and all(isinstance(it, list) and len(it) == 2 for it in uints):
+                self._uint_presets = [(str(name), (None if val == "__NONE__" else int(val))) for name, val in uints]
             if isinstance(flts, list) and all(isinstance(it, list) and len(it) == 2 for it in flts):
                 self._float_presets = [(str(name), (None if val == "__NONE__" else float(val))) for name, val in flts]
+            if isinstance(hexs, list) and all(isinstance(it, list) and len(it) == 2 for it in hexs):
+                self._hex_presets = [(str(name), (None if val == "__NONE__" else str(val))) for name, val in hexs]
         except Exception:
             pass
 
@@ -650,9 +665,13 @@ class MainWindow(QtWidgets.QMainWindow):
         try:
             s = QtCore.QSettings("SerialStudioPy", "SerialStudio")
             ints = [[name, "__NONE__" if val is None else int(val)] for name, val in self._int_presets]
+            uints = [[name, "__NONE__" if val is None else int(val)] for name, val in self._uint_presets]
             flts = [[name, "__NONE__" if val is None else float(val)] for name, val in self._float_presets]
+            hexs = [[name, "__NONE__" if val is None else str(val)] for name, val in self._hex_presets]
             s.setValue("presets/int8", ints)
+            s.setValue("presets/uint8", uints)
             s.setValue("presets/float32", flts)
+            s.setValue("presets/hex", hexs)
         except Exception:
             pass
 
@@ -664,18 +683,30 @@ class MainWindow(QtWidgets.QMainWindow):
             current_text = combo.currentText() if combo.count() > 0 else None
             combo.blockSignals(True)
             combo.clear()
-            items = self._int_presets if row['type_combo'].currentText() == 'int8' else self._float_presets
+            t = row['type_combo'].currentText()
+            if t == 'int8':
+                items = self._int_presets
+            elif t == 'uint8':
+                items = self._uint_presets
+            elif t == 'float32':
+                items = self._float_presets
+            else:
+                items = self._hex_presets
+            items = list(items)
+            if not any(val is None for _, val in items):
+                items.insert(0, ("无", None))
             for text, val in items:
-                combo.addItem(text, val)
+                combo.addItem(text)
+                combo.setItemData(combo.count() - 1, val, QtCore.Qt.ItemDataRole.UserRole)
             if current_text:
                 idx = combo.findText(current_text)
                 combo.setCurrentIndex(idx if idx >= 0 else 0)
             combo.blockSignals(False)
 
     def _show_edit_presets(self):
-        dlg = PresetEditorDialog(self._int_presets, self._float_presets, self)
+        dlg = PresetEditorDialog(self._int_presets, self._uint_presets, self._float_presets, self._hex_presets, self)
         if dlg.exec() == QtWidgets.QDialog.DialogCode.Accepted:
-            self._int_presets, self._float_presets = dlg.get_presets()
+            self._int_presets, self._uint_presets, self._float_presets, self._hex_presets = dlg.get_presets()
             self._save_presets_to_settings()
             self._reapply_presets_to_rows()
 
@@ -686,8 +717,8 @@ class MainWindow(QtWidgets.QMainWindow):
         grid.setHorizontalSpacing(6)
 
         type_combo = QtWidgets.QComboBox()
-        type_combo.addItems(['int8', 'float32', 'hex'])
-        type_combo.setCurrentText('int8' if init_type not in ('int8', 'float32', 'hex') else init_type)
+        type_combo.addItems(['int8', 'uint8', 'float32', 'hex'])
+        type_combo.setCurrentText('int8' if init_type not in ('int8', 'uint8', 'float32', 'hex') else init_type)
 
         # int8 控件
         i_spin = QtWidgets.QSpinBox()
@@ -695,14 +726,23 @@ class MainWindow(QtWidgets.QMainWindow):
         i_slider = QtWidgets.QSlider(QtCore.Qt.Orientation.Horizontal)
         i_slider.setRange(-128, 127)
 
-        # float 控件
+        # uint8 控件
+        u_spin = QtWidgets.QSpinBox()
+        u_spin.setRange(0, 255)
+        u_slider = QtWidgets.QSlider(QtCore.Qt.Orientation.Horizontal)
+        u_slider.setRange(0, 255)
+
+        # float 控件（默认给出较宽范围，可在行内"范围"按钮自定义）
         f_spin = QtWidgets.QDoubleSpinBox()
-        f_spin.setRange(-1000.0, 1000.0)
-        f_spin.setDecimals(3)
+        f_spin.setRange(-1e9, 1e9)
+        f_spin.setDecimals(6)
         f_spin.setSingleStep(0.1)
         f_slider = QtWidgets.QSlider(QtCore.Qt.Orientation.Horizontal)
         f_slider.setRange(0, 1000)
         f_slider.setValue(500)
+
+        # 行内范围设置按钮（仅 float 显示）
+        range_btn = QtWidgets.QPushButton("范围")
 
         preset_combo = QtWidgets.QComboBox()
         # hex 文本编辑
@@ -713,13 +753,19 @@ class MainWindow(QtWidgets.QMainWindow):
         pre_hex_edit.setPlaceholderText("前置HEX(可选)")
         remove_btn = QtWidgets.QPushButton("删除")
 
-        # 布局：类型 | 值 | 滑条 | 预设 | 删除
+        # 布局：类型 | 值 | 滑条 | 预设 | 范围 | 前置HEX | 删除
         grid.addWidget(type_combo, 0, 0)
         grid.addWidget(i_spin, 0, 1)
         grid.addWidget(i_slider, 0, 2)
+        # float/uint 控件与 int 占同位置（互斥可见）
+        grid.addWidget(f_spin, 0, 1)
+        grid.addWidget(f_slider, 0, 2)
+        grid.addWidget(u_spin, 0, 1)
+        grid.addWidget(u_slider, 0, 2)
         grid.addWidget(preset_combo, 0, 3)
-        grid.addWidget(pre_hex_edit, 0, 4)
-        grid.addWidget(remove_btn, 0, 5)
+        grid.addWidget(range_btn, 0, 4)
+        grid.addWidget(pre_hex_edit, 0, 5)
+        grid.addWidget(remove_btn, 0, 6)
         grid.addWidget(hex_edit, 0, 1, 1, 2)
 
         # 信号联动
@@ -735,6 +781,20 @@ class MainWindow(QtWidgets.QMainWindow):
 
         i_slider.valueChanged.connect(_i_slider_changed)
         i_spin.valueChanged.connect(_i_spin_changed)
+
+        # uint8 联动
+        def _u_slider_changed(val):
+            u_spin.blockSignals(True)
+            u_spin.setValue(val)
+            u_spin.blockSignals(False)
+
+        def _u_spin_changed(val):
+            u_slider.blockSignals(True)
+            u_slider.setValue(val)
+            u_slider.blockSignals(False)
+
+        u_slider.valueChanged.connect(_u_slider_changed)
+        u_spin.valueChanged.connect(_u_spin_changed)
 
         def _f_slider_changed(val):
             fmin, fmax = f_spin.minimum(), f_spin.maximum()
@@ -760,35 +820,68 @@ class MainWindow(QtWidgets.QMainWindow):
         def _populate_presets(t: str):
             preset_combo.blockSignals(True)
             preset_combo.clear()
-            items = self._int_presets if t == 'int8' else (self._float_presets if t == 'float32' else [("无", None)])
+            if t == 'int8':
+                items = self._int_presets
+            elif t == 'uint8':
+                items = self._uint_presets
+            elif t == 'float32':
+                items = self._float_presets
+            else:  # hex
+                items = self._hex_presets
+            items = list(items)
+            if not any(val is None for _, val in items):
+                items.insert(0, ("无", None))
             for text, val in items:
-                preset_combo.addItem(text, val)
+                preset_combo.addItem(text)
+                preset_combo.setItemData(
+                    preset_combo.count() - 1,
+                    val,
+                    QtCore.Qt.ItemDataRole.UserRole,
+                )
             preset_combo.blockSignals(False)
 
         def _preset_changed(_idx):
-            val = preset_combo.currentData()
+            val = preset_combo.currentData(role=QtCore.Qt.ItemDataRole.UserRole)
             if val is None:
                 return
             if type_combo.currentText() == 'int8':
                 i_spin.setValue(int(val))
-            else:
+                _i_spin_changed(int(i_spin.value()))
+            elif type_combo.currentText() == 'uint8':
+                u_spin.setValue(int(val))
+                _u_spin_changed(int(u_spin.value()))
+            elif type_combo.currentText() == 'float32':
                 f_spin.setValue(float(val))
+                _f_spin_changed(float(f_spin.value()))
+            else:
+                # hex：将预设内容写入 hex 编辑框
+                try:
+                    from helpers import parse_hex_string, bytes_to_hex
+                    norm = bytes_to_hex(parse_hex_string(str(val))) if str(val).strip() else ''
+                    hex_edit.setText(norm)
+                except Exception:
+                    pass
 
         preset_combo.currentIndexChanged.connect(_preset_changed)
+        preset_combo.activated.connect(_preset_changed)
 
         def _type_changed(_):
             t = type_combo.currentText()
             _populate_presets(t)
             is_int = (t == 'int8')
             is_float = (t == 'float32')
+            is_uint = (t == 'uint8')
             is_hex = (t == 'hex')
             i_spin.setVisible(is_int)
             i_slider.setVisible(is_int)
+            u_spin.setVisible(is_uint)
+            u_slider.setVisible(is_uint)
             f_spin.setVisible(is_float)
             f_slider.setVisible(is_float)
             hex_edit.setVisible(is_hex)
-            # 预设仅对 int/float 显示
-            preset_combo.setVisible(is_int or is_float)
+            # 预设对 int/float/hex 均可用
+            preset_combo.setVisible(True)
+            range_btn.setVisible(is_float)
 
         type_combo.currentIndexChanged.connect(_type_changed)
         _type_changed(None)
@@ -805,14 +898,67 @@ class MainWindow(QtWidgets.QMainWindow):
             'type_combo': type_combo,
             'int_spin': i_spin,
             'int_slider': i_slider,
+            'uint_spin': u_spin,
+            'uint_slider': u_slider,
             'float_spin': f_spin,
             'float_slider': f_slider,
+            'range_btn': range_btn,
             'preset_combo': preset_combo,
             'hex_edit': hex_edit,
             'pre_hex_edit': pre_hex_edit,
         }
         self._field_rows.append(row)
         self.fields_layout.addWidget(row_widget)
+
+        # 行内范围设置对话框
+        def _show_range_dialog():
+            dlg = QtWidgets.QDialog(self)
+            dlg.setWindowTitle("设置浮点范围")
+            try:
+                dlg.setWindowModality(QtCore.Qt.WindowModality.ApplicationModal)
+            except Exception:
+                pass
+            form = QtWidgets.QFormLayout(dlg)
+            min_spin = QtWidgets.QDoubleSpinBox()
+            max_spin = QtWidgets.QDoubleSpinBox()
+            dec_spin = QtWidgets.QSpinBox()
+            step_spin = QtWidgets.QDoubleSpinBox()
+            # 宽范围以适配大数
+            for sp in (min_spin, max_spin):
+                sp.setRange(-1e12, 1e12)
+                sp.setDecimals(9)
+            min_spin.setValue(f_spin.minimum())
+            max_spin.setValue(f_spin.maximum())
+            dec_spin.setRange(0, 9)
+            dec_spin.setValue(f_spin.decimals())
+            step_spin.setRange(0.000001, 1e6)
+            step_spin.setDecimals(6)
+            step_spin.setValue(f_spin.singleStep())
+            form.addRow("最小值", min_spin)
+            form.addRow("最大值", max_spin)
+            form.addRow("小数位", dec_spin)
+            form.addRow("步进", step_spin)
+            btn_box = QtWidgets.QDialogButtonBox(
+                QtWidgets.QDialogButtonBox.StandardButton.Ok | QtWidgets.QDialogButtonBox.StandardButton.Cancel
+            )
+            form.addRow(btn_box)
+            btn_box.accepted.connect(dlg.accept)
+            btn_box.rejected.connect(dlg.reject)
+            if dlg.exec() == QtWidgets.QDialog.DialogCode.Accepted:
+                vmin = float(min_spin.value())
+                vmax = float(max_spin.value())
+                if vmax <= vmin:
+                    QtWidgets.QMessageBox.warning(self, "范围错误", "最大值必须大于最小值")
+                    return
+                f_spin.blockSignals(True)
+                f_spin.setDecimals(int(dec_spin.value()))
+                f_spin.setRange(vmin, vmax)
+                f_spin.setSingleStep(float(step_spin.value()))
+                # 调整滑条位置
+                _f_spin_changed(float(f_spin.value()))
+                f_spin.blockSignals(False)
+
+        range_btn.clicked.connect(_show_range_dialog)
 
     def _remove_field_row(self, row_widget: QtWidgets.QWidget):
         # 从布局移除并销毁
@@ -1181,7 +1327,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
 
 class PresetEditorDialog(QtWidgets.QDialog):
-    def __init__(self, int_presets, float_presets, parent=None):
+    def __init__(self, int_presets, uint_presets, float_presets, hex_presets, parent=None):
         super().__init__(parent)
         self.setWindowTitle("编辑预设")
         layout = QtWidgets.QVBoxLayout(self)
@@ -1194,11 +1340,23 @@ class PresetEditorDialog(QtWidgets.QDialog):
         self.table_int.horizontalHeader().setStretchLastSection(True)
         self.tabs.addTab(self.table_int, "int8")
 
+        # uint8 表
+        self.table_uint = QtWidgets.QTableWidget(0, 2)
+        self.table_uint.setHorizontalHeaderLabels(["名称", "值(0..255)"])
+        self.table_uint.horizontalHeader().setStretchLastSection(True)
+        self.tabs.addTab(self.table_uint, "uint8")
+
         # float32 表
         self.table_flt = QtWidgets.QTableWidget(0, 2)
         self.table_flt.setHorizontalHeaderLabels(["名称", "值(float)"])
         self.table_flt.horizontalHeader().setStretchLastSection(True)
         self.tabs.addTab(self.table_flt, "float32")
+
+        # hex 表
+        self.table_hex = QtWidgets.QTableWidget(0, 2)
+        self.table_hex.setHorizontalHeaderLabels(["名称", "值(HEX)"])
+        self.table_hex.horizontalHeader().setStretchLastSection(True)
+        self.tabs.addTab(self.table_hex, "hex")
 
         # 按钮
         btns = QtWidgets.QHBoxLayout()
@@ -1221,7 +1379,9 @@ class PresetEditorDialog(QtWidgets.QDialog):
 
         # 初始化表格数据
         self._load_table(self.table_int, int_presets, is_int=True)
+        self._load_table(self.table_uint, uint_presets, is_int=True)
         self._load_table(self.table_flt, float_presets, is_int=False)
+        self._load_table(self.table_hex, hex_presets, is_int=False)
 
     def _load_table(self, table, presets, is_int: bool):
         table.setRowCount(0)
@@ -1255,10 +1415,18 @@ class PresetEditorDialog(QtWidgets.QDialog):
             table.removeRow(idx)
 
     def _current_table(self):
-        return self.table_int if self.tabs.currentIndex() == 0 else self.table_flt
+        idx = self.tabs.currentIndex()
+        if idx == 0:
+            return self.table_int
+        elif idx == 1:
+            return self.table_uint
+        elif idx == 2:
+            return self.table_flt
+        else:
+            return self.table_hex
 
     def get_presets(self):
-        def collect(table, is_int):
+        def collect_num(table, is_int):
             out = []
             for r in range(table.rowCount()):
                 name_item = table.item(r, 0)
@@ -1273,15 +1441,47 @@ class PresetEditorDialog(QtWidgets.QDialog):
                     except Exception:
                         val = None
                 out.append((name, val))
-            # 确保“无”在首位
             out.sort(key=lambda p: (0 if p[1] is None else 1, p[0]))
             return out
-        return collect(self.table_int, True), collect(self.table_flt, False)
+
+        def collect_hex(table):
+            out = []
+            for r in range(table.rowCount()):
+                name_item = table.item(r, 0)
+                val_item = table.item(r, 1)
+                name = (name_item.text() if name_item else "").strip() or "无"
+                txt = (val_item.text() if val_item else "").strip()
+                val = None if not txt else txt
+                out.append((name, val))
+            out.sort(key=lambda p: (0 if p[1] is None else 1, p[0]))
+            return out
+
+        return (
+            collect_num(self.table_int, True),
+            collect_num(self.table_uint, True),
+            collect_num(self.table_flt, False),
+            collect_hex(self.table_hex),
+        )
 def main():
     app = QtWidgets.QApplication(sys.argv)
     # nicer plotting style on HiDPI
     # 性能优先：关闭抗锯齿（显著减少高密度时卡顿）
     pg.setConfigOptions(antialias=False)
+    # 应用图标：从打包资源或源码目录加载 app_icon.png
+    def _resource_path(rel: str) -> str:
+        try:
+            base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+        except Exception:
+            base = Path(__file__).resolve().parent
+        return str(base / rel)
+
+    try:
+        icon_path = _resource_path("app_icon.png")
+        if os.path.exists(icon_path):
+            app.setWindowIcon(QtGui.QIcon(icon_path))
+    except Exception:
+        # 忽略图标加载失败，不影响功能
+        pass
     w = MainWindow()
     w.show()
     sys.exit(app.exec())

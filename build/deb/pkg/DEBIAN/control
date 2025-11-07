@@ -1,0 +1,10 @@
+Package: serialstudiopy
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: SerialStudioPy Maintainer <noreply@example.com>
+Depends: libc6, libglib2.0-0, libx11-6, libxcb1, libxext6, zlib1g
+Description: SerialStudioPy 上位机（PyQt6）
+ 基于 PyInstaller 的便携版，上位机串口工具，支持 HEX/文本发送、灵活组包、
+ 多通道浮点解析与绘图（PyQtGraph）。安装后通过“serialstudiopy”命令启动。

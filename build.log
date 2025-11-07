@@ -1,0 +1,225 @@
+99 INFO: PyInstaller: 6.16.0, contrib hooks: 2025.9
+99 INFO: Python: 3.10.12
+100 INFO: Platform: Linux-6.8.0-87-generic-x86_64-with-glibc2.35
+100 INFO: Python environment: /usr
+100 INFO: wrote /home/ttw/桌面/serial-studio/SerialStudioPy.spec
+101 INFO: Removing temporary files and cleaning cache in /home/ttw/.cache/pyinstaller
+200 WARNING: Failed to collect submodules for 'pyqtgraph.opengl' because importing 'pyqtgraph.opengl' raised: ModuleNotFoundError: No module named 'OpenGL'
+1500 INFO: Module search paths (PYTHONPATH):
+['/home/ttw/ros2_ws/install/realsense2_camera_msgs/local/lib/python3.10/dist-packages',
+ '/home/ttw/ros21_ws/install/learning_urdf/lib/python3.10/site-packages',
+ '/home/ttw/ros21_ws/install/learning_topic/lib/python3.10/site-packages',
+ '/home/ttw/ros21_ws/install/learning_tf/lib/python3.10/site-packages',
+ '/home/ttw/ros21_ws/install/learning_service/lib/python3.10/site-packages',
+ '/home/ttw/ros21_ws/install/learning_qos/lib/python3.10/site-packages',
+ '/home/ttw/ros21_ws/install/learning_pkg_python/lib/python3.10/site-packages',
+ '/home/ttw/ros21_ws/install/learning_parameter/lib/python3.10/site-packages',
+ '/home/ttw/ros21_ws/install/learning_node/lib/python3.10/site-packages',
+ '/home/ttw/ros21_ws/install/learning_launch/lib/python3.10/site-packages',
+ '/home/ttw/ros21_ws/install/learning_action/lib/python3.10/site-packages',
+ '/home/ttw/ros21_ws/install/learning_interface/local/lib/python3.10/dist-packages',
+ '/home/ttw/ros21_ws/install/learning_gazebo_harmonic/lib/python3.10/site-packages',
+ '/home/ttw/ros21_ws/install/learning_gazebo/lib/python3.10/site-packages',
+ '/home/ttw/ros21_ws/install/learning_cv/lib/python3.10/site-packages',
+ '/home/ttw/ws_ros2/install/px4_ros_com/local/lib/python3.10/dist-packages',
+ '/home/ttw/ws_ros2/install/px4_msgs/local/lib/python3.10/dist-packages',
+ '/opt/ros/humble/lib/python3.10/site-packages',
+ '/opt/ros/humble/local/lib/python3.10/dist-packages',
+ '/usr/lib/python310.zip',
+ '/usr/lib/python3.10',
+ '/usr/lib/python3.10/lib-dynload',
+ '/home/ttw/.local/lib/python3.10/site-packages',
+ '/usr/local/lib/python3.10/dist-packages',
+ '/usr/lib/python3/dist-packages',
+ '/home/ttw/桌面/serial-studio']
+1712 INFO: Appending 'binaries' from .spec
+1714 INFO: Appending 'datas' from .spec
+1773 INFO: checking Analysis
+1773 INFO: Building Analysis because Analysis-00.toc is non existent
+1773 INFO: Looking for Python shared library...
+1786 WARNING: Unrecognised line of output '缓存生成者： ldconfig (Ubuntu GLIBC 2.35-0ubuntu3.11) stable release version 2.35' from ldconfig
+1786 INFO: Using Python shared library: /lib/x86_64-linux-gnu/libpython3.10.so.1.0
+1787 INFO: Running Analysis Analysis-00.toc
+1787 INFO: Target bytecode optimization level: 0
+1787 INFO: Initializing module dependency graph...
+1787 INFO: Initializing module graph hook caches...
+1791 INFO: Analyzing modules for base_library.zip ...
+2141 INFO: Processing standard module hook 'hook-heapq.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+2258 INFO: Processing standard module hook 'hook-encodings.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+2776 INFO: Processing standard module hook 'hook-pickle.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+3234 INFO: Caching module dependency graph...
+3255 INFO: Analyzing /home/ttw/桌面/serial-studio/main.py
+3463 INFO: Processing standard module hook 'hook-PyQt6.QtCore.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+3525 INFO: Processing standard module hook 'hook-PyQt6.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+3733 INFO: Processing standard module hook 'hook-PyQt6.QtGui.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+4427 INFO: Processing standard module hook 'hook-PyQt6.QtWidgets.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+4475 INFO: Processing standard module hook 'hook-numpy.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+4564 INFO: Processing standard module hook 'hook-platform.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+4629 INFO: Processing standard module hook 'hook-sysconfig.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+4998 INFO: Processing standard module hook 'hook-difflib.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+5059 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+5088 INFO: Processing standard module hook 'hook-xml.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+5173 INFO: Processing standard module hook 'hook-_ctypes.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+5406 INFO: Processing standard module hook 'hook-psutil.py' from '/home/ttw/.local/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+5656 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+5657 INFO: SetuptoolsInfo: initializing cached setuptools info...
+6105 INFO: Processing standard module hook 'hook-pyqtgraph.py' from '/home/ttw/.local/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+194 WARNING: Failed to collect submodules for 'pyqtgraph.opengl' because importing 'pyqtgraph.opengl' raised: ModuleNotFoundError: No module named 'OpenGL'
+6411 INFO: hook-pyqtgraph: selected 'PyQt6' as Qt bindings because hook for 'PyQt6' has been run before.
+6446 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+6448 INFO: Processing standard module hook 'hook-PyQt6.uic.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+6526 INFO: Processing standard module hook 'hook-PyQt6.QtSvg.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+6565 INFO: Processing standard module hook 'hook-PyQt6.QtOpenGLWidgets.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+6695 INFO: Processing standard module hook 'hook-PyQt6.QtOpenGL.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+6739 INFO: Processing standard module hook 'hook-PyQt6.QtTest.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+6916 INFO: Processing standard module hook 'hook-scipy.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+7219 INFO: Processing standard module hook 'hook-pytest.py' from '/home/ttw/.local/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+7315 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+7320 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+7327 INFO: Processing standard module hook 'hook-importlib_metadata.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+7327 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+7330 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+7370 INFO: Processing standard module hook 'hook-pygments.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+7885 INFO: Processing standard module hook 'hook-pkg_resources.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+8683 INFO: Processing standard module hook 'hook-py.py' from '/home/ttw/.local/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+9285 INFO: Processing standard module hook 'hook-scipy.special._ufuncs.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+9308 INFO: Processing standard module hook 'hook-scipy.linalg.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+9421 INFO: Processing standard module hook 'hook-scipy.sparse.csgraph.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+9623 INFO: Processing standard module hook 'hook-scipy.special._ellip_harm_2.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+9679 INFO: Processing standard module hook 'hook-matplotlib.py' from '/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks'
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/isolated/_child.py", line 100, in <module>
+    while run_next_command(read_fh, write_fh):
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/isolated/_child.py", line 63, in run_next_command
+    output = function(*args, **kwargs)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks/hook-matplotlib.py", line 19, in mpl_data_dir
+    import matplotlib
+  File "/usr/lib/python3/dist-packages/matplotlib/__init__.py", line 109, in <module>
+    from . import _api, _version, cbook, docstring, rcsetup
+  File "/usr/lib/python3/dist-packages/matplotlib/rcsetup.py", line 27, in <module>
+    from matplotlib.colors import Colormap, is_color_like
+  File "/usr/lib/python3/dist-packages/matplotlib/colors.py", line 56, in <module>
+    from matplotlib import _api, cbook, scale
+  File "/usr/lib/python3/dist-packages/matplotlib/scale.py", line 23, in <module>
+    from matplotlib.ticker import (
+  File "/usr/lib/python3/dist-packages/matplotlib/ticker.py", line 136, in <module>
+    from matplotlib import transforms as mtransforms
+  File "/usr/lib/python3/dist-packages/matplotlib/transforms.py", line 46, in <module>
+    from matplotlib._path import (
+AttributeError: _ARRAY_API not found
+Traceback (most recent call last):
+  File "/home/ttw/.local/bin/pyinstaller", line 7, in <module>
+    sys.exit(_console_script_run())
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/__main__.py", line 231, in _console_script_run
+    run()
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/__main__.py", line 215, in run
+    run_build(pyi_config, spec_file, **vars(args))
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/__main__.py", line 70, in run_build
+    PyInstaller.building.build_main.main(pyi_config, spec_file, **kwargs)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/building/build_main.py", line 1272, in main
+    build(specfile, distpath, workpath, clean_build)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/building/build_main.py", line 1210, in build
+    exec(code, spec_namespace)
+  File "/home/ttw/桌面/serial-studio/SerialStudioPy.spec", line 17, in <module>
+    a = Analysis(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/building/build_main.py", line 584, in __init__
+    self.__postinit__()
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/building/datastruct.py", line 184, in __postinit__
+    self.assemble()
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/building/build_main.py", line 716, in assemble
+    program_scripts.append(self.graph.add_script(script))
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/depend/analysis.py", line 283, in add_script
+    self._top_script_node = super().add_script(pathname)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 1186, in add_script
+    self._process_imports(n)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 2646, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/depend/analysis.py", line 477, in _safe_import_hook
+    ret_modules = super()._safe_import_hook(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 2095, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 1258, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 1437, in _find_head_package
+    target_package = self._safe_import_module(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/depend/analysis.py", line 539, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 1818, in _safe_import_module
+    self._process_imports(n)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 2646, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/depend/analysis.py", line 477, in _safe_import_hook
+    ret_modules = super()._safe_import_hook(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 2095, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 1258, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 1437, in _find_head_package
+    target_package = self._safe_import_module(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/depend/analysis.py", line 539, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 1818, in _safe_import_module
+    self._process_imports(n)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 2646, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/depend/analysis.py", line 477, in _safe_import_hook
+    ret_modules = super()._safe_import_hook(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 2095, in _safe_import_hook
+    target_modules = self.import_hook(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 1258, in import_hook
+    target_package, target_module_partname = self._find_head_package(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 1437, in _find_head_package
+    target_package = self._safe_import_module(
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/depend/analysis.py", line 539, in _safe_import_module
+    return super()._safe_import_module(module_basename, module_name, parent_package)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 1818, in _safe_import_module
+    self._process_imports(n)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/lib/modulegraph/modulegraph.py", line 2646, in _process_imports
+    target_modules = self._safe_import_hook(*import_info, **kwargs)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/depend/analysis.py", line 385, in _safe_import_hook
+    excluded_imports = self._find_all_excluded_imports(source_module.identifier)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/depend/analysis.py", line 373, in _find_all_excluded_imports
+    excluded_imports.update(module_hook.excludedimports)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/depend/imphook.py", line 343, in __getattr__
+    self._load_hook_module()
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/depend/imphook.py", line 422, in _load_hook_module
+    self._hook_module = importlib_load_source(self.hook_module_name, self.hook_filename)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/compat.py", line 559, in importlib_load_source
+    mod_loader.exec_module(mod)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks/hook-matplotlib.py", line 24, in <module>
+    (mpl_data_dir(), "matplotlib/mpl-data"),
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/isolated/_parent.py", line 435, in wrapped
+    return call(function, *args, **kwargs)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/isolated/_parent.py", line 404, in call
+    return isolated.call(function, *args, **kwargs)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/isolated/_parent.py", line 334, in call
+    raise RuntimeError(f"Child process call to {function.__name__}() failed with:\n" + output)
+RuntimeError: Child process call to mpl_data_dir() failed with:
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/isolated/_child.py", line 63, in run_next_command
+    output = function(*args, **kwargs)
+  File "/home/ttw/.local/lib/python3.10/site-packages/PyInstaller/hooks/hook-matplotlib.py", line 19, in mpl_data_dir
+    import matplotlib
+  File "/usr/lib/python3/dist-packages/matplotlib/__init__.py", line 109, in <module>
+    from . import _api, _version, cbook, docstring, rcsetup
+  File "/usr/lib/python3/dist-packages/matplotlib/rcsetup.py", line 27, in <module>
+    from matplotlib.colors import Colormap, is_color_like
+  File "/usr/lib/python3/dist-packages/matplotlib/colors.py", line 56, in <module>
+    from matplotlib import _api, cbook, scale
+  File "/usr/lib/python3/dist-packages/matplotlib/scale.py", line 23, in <module>
+    from matplotlib.ticker import (
+  File "/usr/lib/python3/dist-packages/matplotlib/ticker.py", line 136, in <module>
+    from matplotlib import transforms as mtransforms
+  File "/usr/lib/python3/dist-packages/matplotlib/transforms.py", line 46, in <module>
+    from matplotlib._path import (
+ImportError: numpy.core.multiarray failed to import

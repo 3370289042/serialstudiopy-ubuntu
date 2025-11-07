@@ -1,0 +1,19 @@
+#!/bin/sh
+# Robust AppRun for SerialStudioPy AppImage
+set -e
+HERE="$(dirname "$0")"
+APPDIR="${APPDIR:-$HERE}"
+# Normalize path
+if command -v readlink >/dev/null 2>&1; then
+  APPDIR="$(readlink -f "$APPDIR")"
+fi
+# Ensure Qt finds bundled plugins and libs
+BIN_ROOT="$APPDIR/usr/bin/SerialStudioPy"
+QT_ROOT="$BIN_ROOT/_internal/PyQt6/Qt6"
+export QT_PLUGIN_PATH="$QT_ROOT/plugins"
+export QML2_IMPORT_PATH="$QT_ROOT/qml"
+export QT_QPA_PLATFORM_PLUGIN_PATH="$QT_ROOT/plugins/platforms"
+export LD_LIBRARY_PATH="$QT_ROOT/lib:${LD_LIBRARY_PATH:-}"
+# Run from binary dir so relative lookups work
+cd "$BIN_ROOT"
+exec ./SerialStudioPy "$@"
